@@ -65,3 +65,37 @@ export interface ApiResponse<T> {
   status_code: number;
   data: T | null;
 }
+
+export interface TokenData {
+  access_token: string;
+  refresh_token?: string;
+  token_type?: string;
+}
+
+export interface VerificationTokenData {
+  verification_token?: string;
+  message?: string;
+}
+
+export interface ResetPasswordData {
+  message?: string;
+  reset_token?: string;
+}
+
+export interface GoogleRedirectData {
+  redirect_url: string;
+}
+
+/** Payload for POST /auth/jwt/register (matches backend SignupRequest). */
+export interface SignupPayload {
+  email: string;
+  password: string;
+  first_name: string;
+  last_name: string;
+  address_one: string;
+  address_two: string;
+  state: string;
+  country: string;
+  accept_terms: boolean;
+  phone?: string;
+}
